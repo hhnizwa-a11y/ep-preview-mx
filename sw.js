@@ -3,7 +3,7 @@
    code takes effect) and served from the saved copy when there is none. The cache name changes with every build.
    The unit exams' sealed recordings and pictures (mx/*.bin) are kept once they have been opened, so a paper heard once
    can be taken again with no connection. */
-const C = 'epa-a6e291089d';
+const C = 'epa-0ed385c59c';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'logo.webp',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'parent.html', 'parent.webmanifest', 'icons/parent-192.png', 'icons/parent-512.png', 'icons/parent-apple.png', 'icons/parent-maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
