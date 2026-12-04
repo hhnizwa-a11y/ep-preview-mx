@@ -582,7 +582,7 @@ var EPAV=(function(){
     const mst=EPM.state(c),mall=EPM.all(),mgot=mall.filter(m=>mst[m.id].ok).length;
     $('medHint').textContent=mall.length?'نال '+AR(mgot)+' من '+AR(mall.length)+' ميدالية. الملوّنة نالها، والرمادية لم ينلها بعد، وتحت كل واحدة أين وصل فيها.':'';
     $('medals').innerHTML=mall.map(m=>`<div class="medal${mst[m.id].ok?'':' off'}"><img src="medals/${m.id}.webp" alt="" loading="lazy" width="512" height="512"><b>${esc(m.ar)}</b><small>${mst[m.id].ok?'✅ نالها':esc(mst[m.id].now)}</small></div>`).join('');
-    const rd=c.rd||{};
+    const rd=c.rd||{};const mx=c.mx&&typeof c.mx==='object'?c.mx:{};
     $('rest').innerHTML=f('📖',`<b>القراءة:</b> ${rd.n?'أتمّ '+AR(rd.n)+' نصًّا بمتوسط '+AR(rd.avg||0)+'٪'+(rd.secs?' · '+mins(rd.secs)+' قراءة':'')+(rd.words?' · '+AR(rd.words)+' كلمة':''):'لم يبدأ بعد'}`)
       +f('📒',`<b>دفتر الأخطاء:</b> فيه ${AR(c.nb||0)} خطأً ينتظر المراجعة، وأتقن ${AR(c.nbm||0)} بالمراجعة المتباعدة`)
       +f('🎯',`<b>المهام:</b> بدأ ${AR(c.ms||0)} مهمة وأنهى ${AR(c.md||0)}`)
@@ -590,6 +590,7 @@ var EPAV=(function(){
       +f('✍️',`<b>الكتابة:</b> كتب ${AR(c.wr||0)} نصًّا<small>النصوص نفسها تبقى على جهازه ولا تُرسَل.</small>`)
       +f('🏋️',`<b>التمارين الإنتاجية:</b> حلّ ${AR(c.prod||0)} تمرينًا`)
       +f('🏅',`<b>الشارات:</b> ${AR(c.badges||0)}`)
+      +f('📝',`<b>اختبارات الوحدات:</b> ${mx.a?'أنهى '+AR(mx.n||0)+' اختبارًا ('+AR(mx.a)+' محاولة) · ⭐ '+AR(mx.s||0)+' نجمة · أفضل نتيجة '+AR(mx.b||0)+'٪ · '+AR(mx.bd||0)+' من ٦ أوسمة'+(mx.at?'<small>آخر اختبار: <span class="en">'+esc(ymd(new Date(mx.at)))+'</span></small>':''):'لم يحلّ اختبارًا بعد'}`)
       +f('🎓',`<b>الاختبار النهائي:</b> ${c.exam?AR(c.exam)+'٪':'لم يُجرِه بعد'}${c.cert?' · الشهادة: <span class="en">'+esc(c.cert)+'</span>':''}`);
     const L=log.slice(-14).reverse(),t=ymd(new Date()),y=ymd(new Date(Date.now()-864e5));
     $('log').innerHTML=L.length?L.map(r=>`<div class="day"><div class="dn">${r.d===t?'اليوم':r.d===y?'أمس':'<span class="en">'+esc(r.d)+'</span>'} · ${mins(r.t|0)}</div><div class="dl">${AR(r.l|0)} درسًا جديدًا · ${AR(r.q|0)} اختبارًا</div></div>`).join('')
